@@ -273,11 +273,184 @@
       <div class="midnight-stars" id="midnight-stars" aria-hidden="true"></div>
 
       <div class="section-head reveal-3d">
-        <span class="mono-tag light-tag">ACT 03 · MAKE A WISH</span>
-        <h2 class="section-title light-title">Close your eyes &amp;<br/><em>blow out the candles</em></h2>
+        <span class="mono-tag light-tag">ACT 03 · CARTOON FILM &amp; WISH</span>
+        <h2 class="section-title light-title">Blow out the candles<br/><em>with your friends</em></h2>
         <p class="section-desc light-desc" id="cake-instruction">
-          Use your phone's microphone to blow gently — or simply tap the button below.
+          Press Play to watch your animated birthday cartoon — then blow out the real candles below using your phone's mic!
         </p>
+      </div>
+
+      <!-- ANIMATED CARTOON BIRTHDAY VIDEO PLAYER (With Sameekshya's real face + friends!) -->
+      <div class="cartoon-theater reveal-3d" id="cartoon-theater" aria-label="Animated cartoon video of Sameekshya blowing out birthday candles with friends">
+        <div class="cartoon-screen" id="cartoon-screen" data-scene="intro">
+          <div class="cartoon-camera" id="cartoon-camera">
+            <!-- Festive fairy lights & bunting -->
+            <div class="ct-bunting" aria-hidden="true">
+              <svg viewBox="0 0 640 70" preserveAspectRatio="none">
+                <path d="M0,16 Q160,52 320,18 T640,20" fill="none" stroke="rgba(247,225,180,0.45)" stroke-width="2"/>
+                <polygon points="58,28 84,32 68,54" fill="#d96b7e"/>
+                <polygon points="122,36 148,38 134,60" fill="#e5c38b"/>
+                <polygon points="190,34 216,32 204,56" fill="#a4569e"/>
+                <polygon points="256,26 282,22 272,46" fill="#639891"/>
+                <polygon points="348,22 374,26 360,48" fill="#d96b7e"/>
+                <polygon points="416,30 442,33 428,56" fill="#e5c38b"/>
+                <polygon points="484,32 510,30 498,54" fill="#a4569e"/>
+                <polygon points="552,26 578,22 566,46" fill="#639891"/>
+              </svg>
+            </div>
+
+            <!-- Floating Cartoon Balloons -->
+            <div class="ct-balloon ct-bal-1" aria-hidden="true"></div>
+            <div class="ct-balloon ct-bal-2" aria-hidden="true"></div>
+            <div class="ct-balloon ct-bal-3" aria-hidden="true"></div>
+            <div class="ct-balloon ct-bal-4" aria-hidden="true"></div>
+
+            <!-- Background Golden Sparkles -->
+            <div class="ct-wall-glow" aria-hidden="true"></div>
+            <div class="ct-celebrate-banner" id="ct-celebrate-banner" aria-hidden="true">HAPPY 23RD, SAMEEKSHYA!</div>
+
+            <!-- Confetti layer inside video screen -->
+            <div class="ct-confetti-layer" id="ct-confetti-layer" aria-hidden="true"></div>
+
+            <!-- CARTOON CAST: 4 Friends + Sameekshya Center -->
+            <div class="ct-cast">
+              <!-- Friend 1 (Left Outer) -->
+              <div class="ct-char ct-friend ct-f1" data-friend="0">
+                <div class="ct-hat hat-teal"></div>
+                <div class="ct-head head-1">
+                  <img class="ct-friend-photo hidden" alt="Friend 1" />
+                  <div class="ct-face-svg">
+                    <span class="ct-eye e-l"></span><span class="ct-eye e-r"></span>
+                    <span class="ct-cheek c-l"></span><span class="ct-cheek c-r"></span>
+                    <span class="ct-smile"></span>
+                  </div>
+                </div>
+                <div class="ct-body body-teal">
+                  <span class="ct-arm arm-l"></span>
+                  <span class="ct-arm arm-r"></span>
+                </div>
+              </div>
+
+              <!-- Friend 2 (Left Inner) -->
+              <div class="ct-char ct-friend ct-f2" data-friend="1">
+                <div class="ct-hat hat-gold"></div>
+                <div class="ct-head head-2">
+                  <img class="ct-friend-photo hidden" alt="Friend 2" />
+                  <div class="ct-face-svg">
+                    <span class="ct-eye e-l"></span><span class="ct-eye e-r"></span>
+                    <span class="ct-cheek c-l"></span><span class="ct-cheek c-r"></span>
+                    <span class="ct-smile"></span>
+                  </div>
+                </div>
+                <div class="ct-body body-crimson">
+                  <span class="ct-arm arm-l"></span>
+                  <span class="ct-arm arm-r"></span>
+                </div>
+              </div>
+
+              <!-- CENTER STAR: Cartoon Sameekshya with REAL Face -->
+              <div class="ct-char ct-star" id="ct-star">
+                <div class="ct-hat hat-hero"><span>23</span></div>
+                <div class="ct-star-head">
+                  <img id="ct-star-face" src="assets/sameekshya-1.jpg" alt="Sameekshya cartoon star" />
+                  <div class="ct-star-ring" aria-hidden="true"></div>
+                </div>
+                <div class="ct-breath-puff" id="ct-breath-puff" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="ct-body body-lavender">
+                  <span class="ct-arm arm-l"></span>
+                  <span class="ct-arm arm-r"></span>
+                </div>
+              </div>
+
+              <!-- Friend 3 (Right Inner) -->
+              <div class="ct-char ct-friend ct-f3" data-friend="2">
+                <div class="ct-hat hat-rose"></div>
+                <div class="ct-head head-3">
+                  <img class="ct-friend-photo hidden" alt="Friend 3" />
+                  <div class="ct-face-svg">
+                    <span class="ct-eye e-l"></span><span class="ct-eye e-r"></span>
+                    <span class="ct-cheek c-l"></span><span class="ct-cheek c-r"></span>
+                    <span class="ct-smile"></span>
+                  </div>
+                </div>
+                <div class="ct-body body-amber">
+                  <span class="ct-arm arm-l"></span>
+                  <span class="ct-arm arm-r"></span>
+                </div>
+              </div>
+
+              <!-- Friend 4 (Right Outer) -->
+              <div class="ct-char ct-friend ct-f4" data-friend="3">
+                <div class="ct-hat hat-orchid"></div>
+                <div class="ct-head head-4">
+                  <img class="ct-friend-photo hidden" alt="Friend 4" />
+                  <div class="ct-face-svg">
+                    <span class="ct-eye e-l"></span><span class="ct-eye e-r"></span>
+                    <span class="ct-cheek c-l"></span><span class="ct-cheek c-r"></span>
+                    <span class="ct-smile"></span>
+                  </div>
+                </div>
+                <div class="ct-body body-plum">
+                  <span class="ct-arm arm-l"></span>
+                  <span class="ct-arm arm-r"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cozy Foreground Table & Cartoon Cake -->
+            <div class="ct-table">
+              <div class="ct-cake">
+                <div class="ct-candles" id="ct-candles">
+                  <div class="ct-candle"><i></i><u></u></div>
+                  <div class="ct-candle"><i></i><u></u></div>
+                  <div class="ct-candle ct-c-hero"><i></i><u></u></div>
+                  <div class="ct-candle"><i></i><u></u></div>
+                  <div class="ct-candle"><i></i><u></u></div>
+                </div>
+                <div class="ct-cake-top"></div>
+                <div class="ct-cake-base"><span>23</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Play Overlay (shown before playing / paused) -->
+          <button type="button" class="ct-big-play" id="ct-big-play" aria-label="Play birthday cartoon video">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+
+          <!-- Video Subtitle Overlay -->
+          <p class="ct-subtitle" id="ct-subtitle">Press Play to watch Sameekshya blow out her candles with friends</p>
+        </div>
+
+        <!-- Video Player Control Bar -->
+        <div class="ct-controls">
+          <button type="button" class="ct-icon-btn" id="ct-play-btn" aria-label="Play or pause cartoon">
+            <svg id="ct-play-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="ct-pause-icon" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <span class="mono-tag light-tag ct-time" id="ct-time">0:00</span>
+          <input type="range" class="ct-scrubber" id="ct-scrubber" min="0" max="120" value="0" aria-label="Cartoon timeline" />
+          <span class="mono-tag light-tag ct-time">0:12</span>
+          <button type="button" class="ct-icon-btn" id="ct-replay-btn" aria-label="Replay cartoon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+        </div>
+
+        <!-- Put Friends' Real Faces onto the Cartoon! -->
+        <div class="ct-face-row">
+          <label class="subtle-upload-btn dark-upload" for="ct-friend-upload">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>Add friend face</span>
+          </label>
+          <input type="file" id="ct-friend-upload" accept="image/*" hidden />
+          <label class="subtle-upload-btn dark-upload" for="ct-star-upload">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Swap her face</span>
+          </label>
+          <input type="file" id="ct-star-upload" accept="image/*" hidden />
+        </div>
       </div>
 
       <div class="cake-stage reveal-3d" id="cake-stage">
@@ -377,7 +550,7 @@
       <div class="section-head reveal-3d">
         <span class="mono-tag">ACT 04 · SOUNDTRACK</span>
         <h2 class="section-title">Midnight <em>music box</em></h2>
-        <p class="section-desc">Three soft instrumental melodies woven right into this film — no loading, no ads.</p>
+        <p class="section-desc">Her signature birthday melody woven right into this film — no loading, no ads.</p>
       </div>
 
       <div class="vinyl-player-card reveal-3d" id="vinyl-tilt-card">
@@ -406,15 +579,9 @@
           <p class="track-note handwritten" id="track-note">For the moment the candles are lit.</p>
 
           <div class="vinyl-controls">
-            <button type="button" class="circle-btn" id="prev-track-btn" aria-label="Previous melody">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-            </button>
             <button type="button" class="play-main-btn" id="vinyl-play-btn" aria-label="Play or pause melody">
               <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-            </button>
-            <button type="button" class="circle-btn" id="next-track-btn" aria-label="Next melody">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
             </button>
           </div>
         </div>
