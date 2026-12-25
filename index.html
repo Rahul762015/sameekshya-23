@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0a0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sameekshya · 23 — A Cinematic Birthday Film</title>
+  <meta name="description" content="A 3D cinematic keepsake birthday experience made for Sameekshya turning 23 on December 27, 2026." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Subtle Cinema Film Grain & Vignette -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="cinema-progress-bar" id="cinema-progress-bar" aria-hidden="true"></div>
+
+  <!-- Ambient 3D Floating Bokeh / Dust Motes Layer -->
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Confetti / Petal Burst Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1. 3D CINEMATIC WAX-SEAL ENVELOPE GATE
+       ═══════════════════════════════════════════════════════════ -->
+  <section id="envelope-gate" class="envelope-gate" aria-label="Birthday film invitation">
+    <div class="gate-ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="gate-ambient-orb orb-2" aria-hidden="true"></div>
+
+    <div class="gate-top-meta">
+      <span class="mono-tag light-tag" id="gate-issue-label">VOL. XXIII · 27.12.2026</span>
+    </div>
+
+    <div class="envelope-stage">
+      <p class="gate-eyebrow">Now showing · A private birthday film</p>
+
+      <div class="envelope-tilt-wrap" id="envelope-tilt-wrap">
+        <div class="envelope-card" id="envelope-card" role="button" tabindex="0" aria-label="Tap the wax seal to open Sameekshya's 3D birthday experience">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter-peek">
+            <img src="assets/sameekshya-1.jpg" alt="" class="peek-thumb" aria-hidden="true" />
+            <span class="peek-title">Chapter 23</span>
+            <span class="peek-sub">Sameekshya</span>
+          </div>
+          <div class="envelope-body">
+            <div class="envelope-sheen" aria-hidden="true"></div>
+            <div class="envelope-address">
+              <span class="addr-label">STARRING</span>
+              <h1 class="addr-name" id="gate-name">Sameekshya</h1>
+              <span class="addr-date">27 December 2026 · Turning 23</span>
+            </div>
+            <div class="envelope-postmark" aria-hidden="true">
+              <span>DEC</span>
+              <strong>27</strong>
+              <span>2026</span>
+            </div>
+          </div>
+          <button type="button" class="wax-seal" id="open-seal-btn" aria-label="Break wax seal and enter">
+            <span class="seal-ring"></span>
+            <span class="seal-number">23</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="gate-hint">Tap the wax seal to enter</p>
+      <label class="gate-sound-toggle">
+        <input type="checkbox" id="start-with-music" checked />
+        <span class="toggle-dot"></span>
+        <span>Play soft music box</span>
+      </label>
+    </div>
+
+    <div class="gate-bottom-note">
+      <span class="handwritten light-hand">Tilt your phone or drag to feel the 3D light.</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FLOATING GLASS HEADER
+       ═══════════════════════════════════════════════════════════ -->
+  <header class="floating-nav" id="floating-nav" aria-label="Navigation bar">
+    <a href="#top" class="nav-brand">
+      <span class="brand-num">23</span>
+      <span class="brand-text">Sameekshya</span>
+    </a>
+    <div class="nav-actions">
+      <button type="button" class="pill-btn" id="audio-toggle-btn" aria-label="Toggle music box sound" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="pill-label" id="audio-label">Play</span>
+      </button>
+      <a href="#cake-section" class="pill-btn pill-btn-accent">Wish</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN 3D CINEMATIC EXPERIENCE
+       ═══════════════════════════════════════════════════════════ -->
+  <main id="magazine-main" class="magazine-main">
+
+    <!-- 2. FULL-BLEED CINEMATIC 3D HERO -->
+    <section id="top" class="hero-section cinema-hero">
+      <div class="hero-backdrop-blur" aria-hidden="true">
+        <img id="hero-bg-img" src="assets/sameekshya-1.jpg" alt="" />
+        <div class="hero-backdrop-scrim"></div>
+      </div>
+      <div class="cinema-letterbox cinema-letterbox-top" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="masthead-bar reveal-3d">
+          <span class="mono-tag light-tag" id="hero-issue-label">VOL. XXIII · 27.12.2026</span>
+          <span class="mono-dot">•</span>
+          <span class="mono-tag light-tag" id="hero-edition-label">DECEMBER EDITION</span>
+        </div>
+
+        <div class="hero-title-block reveal-3d">
+          <p class="hero-kicker" id="hero-kicker">Celebrating the twenty-third chapter of</p>
+          <h1 class="hero-title">
+            <span class="hero-name" id="hero-name">Sameekshya</span>
+            <em class="hero-italic" id="hero-sub">The 27th of December</em>
+          </h1>
+        </div>
+
+        <!-- 3D Interactive Floating Glass Portrait Stage -->
+        <div class="hero-3d-stage reveal-3d" id="hero-3d-stage">
+          <div class="hero-3d-card" id="hero-3d-card">
+            <div class="hero-photo-inner">
+              <img
+                id="hero-main-img"
+                src="assets/sameekshya-1.jpg"
+                alt="Sameekshya smiling warmly in a lavender embroidered kurta with a bougainvillea flower"
+                class="hero-img ken-burns"
+              />
+              <div class="cinema-glare" id="hero-glare" aria-hidden="true"></div>
+              <div class="hero-photo-vignette" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating 3D Parallax Depth Layers -->
+            <div class="float-badge badge-top-right" aria-hidden="true">
+              <span>NO. 23</span>
+            </div>
+            <div class="float-badge badge-bottom-left" aria-hidden="true">
+              <span class="badge-dot"></span>
+              <span>27 · DEC · 2026</span>
+            </div>
+            <div class="hero-floating-caption">
+              <span class="handwritten light-hand">Main character energy, always.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Countdown / Birthday Day Banner -->
+        <div class="countdown-card reveal-3d" id="countdown-card">
+          <div class="countdown-header">
+            <span class="mono-tag light-tag" id="countdown-status-label">COUNTING DOWN TO DEC 27</span>
+            <button type="button" class="text-link-btn light-link" id="preview-birthday-btn">Preview Birthday Day</button>
+          </div>
+
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="polite">
+            <div class="cd-unit"><strong id="cd-days">00</strong><span>Days</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-hours">00</strong><span>Hrs</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-mins">00</strong><span>Min</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit"><strong id="cd-secs">00</strong><span>Sec</span></div>
+          </div>
+
+          <div class="birthday-live-banner hidden" id="birthday-live-banner">
+            <p class="banner-eyebrow">Today is your day</p>
+            <h2 class="banner-title">Happy 23rd Birthday, <span id="banner-name">Sameekshya</span></h2>
+            <p class="banner-copy">Twenty-three years of radiance, warmth, and making every frame brighter.</p>
+            <button type="button" class="ghost-btn" id="shower-petals-btn">Shower with petals</button>
+          </div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span class="mono-tag light-tag">SCROLL TO PLAY</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3D CINEMATIC COVERFLOW REEL (HER REAL PHOTOS) -->
+    <section id="memories" class="section cinema-reel-section">
+      <div class="section-head reveal-3d">
+        <span class="mono-tag light-tag">ACT 01 · 3D CINEMA REEL</span>
+        <h2 class="section-title light-title">Moments in <em>motion</em></h2>
+        <p class="section-desc light-desc">Swipe left or right, tap any side frame to pull it into 3D focus, or press Play Reel for an automatic cinematic sequence.</p>
+      </div>
+
+      <div class="coverflow-wrap reveal-3d">
+        <div class="coverflow-stage" id="polaroid-stack" aria-live="polite">
+          <!-- 3D coverflow frames rendered by app.js -->
+        </div>
+
+        <div class="reel-caption-box" id="reel-caption-box">
+          <span class="mono-tag gold-tag" id="reel-scene-date">SCENE 01 · RADIANCE</span>
+          <p class="reel-scene-caption handwritten light-hand" id="reel-scene-caption"></p>
+          <p class="reel-scene-note" id="reel-scene-note"></p>
+        </div>
+
+        <div class="deck-controls">
+          <button type="button" class="circle-btn dark-circle" id="prev-polaroid-btn" aria-label="Previous frame">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <button type="button" class="cinema-play-pill" id="reel-autoplay-btn" aria-pressed="false">
+            <svg id="reel-play-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="reel-pause-svg" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <span id="reel-play-label">Play Reel</span>
+          </button>
+
+          <button type="button" class="circle-btn dark-circle" id="next-polaroid-btn" aria-label="Next frame">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="reel-dots-row">
+          <span class="mono-tag light-tag" id="polaroid-counter">01 / 04</span>
+          <label class="subtle-upload-btn dark-upload" for="photo-upload-input">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Swap photo</span>
+          </label>
+          <input type="file" id="photo-upload-input" accept="image/*" hidden />
+          <button type="button" class="text-link-btn light-link hidden" id="reset-photo-btn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "23 THINGS ABOUT SAMEEKSHYA" 3D FLIP CARDS -->
+    <section id="notes-23" class="section notes-section">
+      <div class="section-head reveal-3d">
+        <span class="mono-tag">ACT 02 · KEEPSAKE INDEX</span>
+        <h2 class="section-title">Twenty-three notes<br/><em>for twenty-three years</em></h2>
+        <p class="section-desc">Tap any card to flip it in 3D and unwrap a note written for you.</p>
+      </div>
+
+      <div class="progress-ribbon reveal-3d">
+        <div class="progress-text">
+          <span class="mono-tag">OPENED</span>
+          <strong id="notes-progress-count">0 / 23</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="notes-progress-fill"></div>
+        </div>
+        <button type="button" class="text-link-btn" id="reveal-all-notes-btn">Open all</button>
+      </div>
+
+      <div class="filter-pills reveal-3d" role="tablist" aria-label="Filter keepsake notes">
+        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All 23</button>
+        <button type="button" class="filter-pill" data-filter="heart" role="tab" aria-selected="false">Your Heart</button>
+        <button type="button" class="filter-pill" data-filter="habits" role="tab" aria-selected="false">Little Habits</button>
+        <button type="button" class="filter-pill" data-filter="dreams" role="tab" aria-selected="false">Wishes for 23</button>
+      </div>
+
+      <div class="notes-grid" id="notes-grid">
+        <!-- 23 3D flip cards rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- 5. 3D MIDNIGHT CANDLE RITUAL -->
+    <section id="cake-section" class="section midnight-section">
+      <div class="midnight-glow" aria-hidden="true"></div>
+      <div class="midnight-stars" id="midnight-stars" aria-hidden="true"></div>
+
+      <div class="section-head reveal-3d">
+        <span class="mono-tag light-tag">ACT 03 · MAKE A WISH</span>
+        <h2 class="section-title light-title">Close your eyes &amp;<br/><em>blow out the candles</em></h2>
+        <p class="section-desc light-desc" id="cake-instruction">
+          Use your phone's microphone to blow gently — or simply tap the button below.
+        </p>
+      </div>
+
+      <div class="cake-stage reveal-3d" id="cake-stage">
+        <div class="candlelight-halo" id="candlelight-halo" aria-hidden="true"></div>
+
+        <div class="cake-illustration" aria-label="Birthday cake with glowing candles">
+          <div class="candles-row" id="candles-row">
+            <div class="candle" data-index="0">
+              <div class="smoke"></div>
+              <div class="flame"><span class="flame-core"></span></div>
+              <div class="wick"></div>
+              <div class="wax wax-tall"></div>
+            </div>
+            <div class="candle" data-index="1">
+              <div class="smoke"></div>
+              <div class="flame"><span class="flame-core"></span></div>
+              <div class="wick"></div>
+              <div class="wax wax-mid"></div>
+            </div>
+            <div class="candle" data-index="2">
+              <div class="smoke"></div>
+              <div class="flame"><span class="flame-core"></span></div>
+              <div class="wick"></div>
+              <div class="wax wax-hero">
+                <span class="wax-badge">23</span>
+              </div>
+            </div>
+            <div class="candle" data-index="3">
+              <div class="smoke"></div>
+              <div class="flame"><span class="flame-core"></span></div>
+              <div class="wick"></div>
+              <div class="wax wax-mid"></div>
+            </div>
+            <div class="candle" data-index="4">
+              <div class="smoke"></div>
+              <div class="flame"><span class="flame-core"></span></div>
+              <div class="wick"></div>
+              <div class="wax wax-short"></div>
+            </div>
+          </div>
+
+          <div class="cake-top-figs" aria-hidden="true">
+            <span class="fig fig-1"></span>
+            <span class="berry b-1"></span>
+            <span class="fig fig-2"></span>
+            <span class="berry b-2"></span>
+          </div>
+          <div class="cake-tier-top">
+            <div class="icing-drip"></div>
+          </div>
+          <div class="cake-tier-base">
+            <div class="cake-ribbon"></div>
+          </div>
+          <div class="cake-stand-plate"></div>
+          <div class="cake-stand-stem"></div>
+          <div class="cake-stand-foot"></div>
+        </div>
+
+        <div class="blow-controls">
+          <div class="breath-meter-wrap" id="breath-meter-wrap">
+            <div class="breath-meter-fill" id="breath-meter-fill"></div>
+          </div>
+          <p class="mono-tag light-tag" id="candles-status">5 / 5 CANDLES LIT</p>
+
+          <div class="blow-btn-row">
+            <button type="button" class="midnight-btn primary-glow" id="mic-blow-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <span>Blow with Mic</span>
+            </button>
+            <button type="button" class="midnight-btn" id="tap-blow-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              <span>Tap to Blow</span>
+            </button>
+          </div>
+          <button type="button" class="text-link-btn light-link hidden" id="relight-btn">Relight candles</button>
+        </div>
+
+        <div class="wish-vault hidden" id="wish-vault">
+          <p class="vault-eyebrow">Your wish is in the air</p>
+          <h3 class="vault-title">Seal your secret wish for 23</h3>
+          <p class="vault-sub">Write one thing you hope comes true this year. It stays privately saved on your phone.</p>
+          <form id="wish-form" class="wish-form">
+            <textarea id="wish-input" rows="3" maxlength="280" placeholder="Dear 23, I hope this year brings..."></textarea>
+            <button type="submit" class="midnight-btn primary-glow">Seal in the Vault</button>
+          </form>
+          <div class="saved-wish-card hidden" id="saved-wish-card">
+            <span class="mono-tag light-tag">SEALED ON YOUR PHONE · DEC 2026</span>
+            <p class="saved-wish-text" id="saved-wish-text"></p>
+            <button type="button" class="text-link-btn light-link" id="edit-wish-btn">Write a new wish</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3D SPINNING VINYL MUSIC BOX -->
+    <section id="playlist" class="section vinyl-section">
+      <div class="section-head reveal-3d">
+        <span class="mono-tag">ACT 04 · SOUNDTRACK</span>
+        <h2 class="section-title">Midnight <em>music box</em></h2>
+        <p class="section-desc">Three soft instrumental melodies woven right into this film — no loading, no ads.</p>
+      </div>
+
+      <div class="vinyl-player-card reveal-3d" id="vinyl-tilt-card">
+        <div class="turntable-3d">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen" aria-hidden="true"></div>
+            <div class="vinyl-label">
+              <img src="assets/sameekshya-2.jpg" alt="" class="vinyl-photo" aria-hidden="true" />
+              <div class="vinyl-label-overlay">
+                <span class="mono-tag tiny">SIDE A</span>
+                <strong>23</strong>
+              </div>
+            </div>
+          </div>
+          <div class="tonearm" id="tonearm" aria-hidden="true">
+            <div class="tonearm-pivot"></div>
+            <div class="tonearm-rod"></div>
+            <div class="tonearm-head"></div>
+          </div>
+        </div>
+
+        <div class="vinyl-info">
+          <span class="mono-tag" id="now-playing-status">READY TO PLAY</span>
+          <h3 class="track-title" id="track-title">Happy Birthday (Music Box)</h3>
+          <p class="track-note handwritten" id="track-note">For the moment the candles are lit.</p>
+
+          <div class="vinyl-controls">
+            <button type="button" class="circle-btn" id="prev-track-btn" aria-label="Previous melody">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            </button>
+            <button type="button" class="play-main-btn" id="vinyl-play-btn" aria-label="Play or pause melody">
+              <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button type="button" class="circle-btn" id="next-track-btn" aria-label="Next melody">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <ul class="tracklist" id="tracklist">
+          <!-- Rendered by app.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. "OPEN WHEN..." SEALED ENVELOPES -->
+    <section id="open-when" class="section open-when-section">
+      <div class="section-head reveal-3d">
+        <span class="mono-tag">ACT 05 · KEEP FOR LATER</span>
+        <h2 class="section-title">Open <em>when…</em></h2>
+        <p class="section-desc">Three little sealed letters tucked inside your birthday film for the days after December 27.</p>
+      </div>
+
+      <div class="mini-envelopes-grid reveal-3d" id="mini-envelopes-grid">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- 8. MAIN LETTER & PERFORATED DATE TICKET -->
+    <section id="letter" class="section letter-section">
+      <div class="letter-paper reveal-3d">
+        <div class="letter-top-rule">
+          <span class="mono-tag" id="letter-date-line">Written for December 27, 2026</span>
+          <span class="letter-seal-dot" aria-hidden="true">23</span>
+        </div>
+
+        <h2 class="letter-salutation" id="letter-salutation">Dearest Sameekshya,</h2>
+
+        <div class="letter-body" id="letter-body"></div>
+
+        <div class="letter-signature-block">
+          <p class="handwritten sig-line" id="letter-signoff">Always yours,</p>
+          <p class="handwritten sig-name" id="letter-sender"></p>
+        </div>
+      </div>
+
+      <div class="ticket-wrap reveal-3d">
+        <p class="ticket-intro mono-tag">ENCLOSED BIRTHDAY PASS</p>
+        <div class="ticket-card" id="date-ticket">
+          <div class="ticket-left">
+            <span class="mono-tag" id="ticket-number">NO. 0023 · DEC 27</span>
+            <h3 class="ticket-headline" id="ticket-headline">One Unforgettable 23rd Date</h3>
+            <p class="ticket-details" id="ticket-details">Your choice of dinner, warm dessert, a slow walk or midnight drive, and zero checking the clock.</p>
+            <span class="mono-tag ticket-validity" id="ticket-validity">VALID DEC 27, 2026 &amp; ANYTIME</span>
+          </div>
+          <div class="ticket-perforation" aria-hidden="true"></div>
+          <div class="ticket-right">
+            <div class="ticket-stub-num">23</div>
+            <button type="button" class="redeem-btn" id="redeem-ticket-btn">Tap to Tear &amp; Claim</button>
+          </div>
+          <div class="redeemed-stamp" id="redeemed-stamp" aria-hidden="true">CLAIMED ♥</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CINEMATIC END CREDITS FOOTER -->
+    <footer class="mag-footer cinema-credits">
+      <div class="credits-portrait-ring">
+        <img src="assets/sameekshya-3.jpg" alt="Sameekshya" />
+      </div>
+      <p class="mono-tag light-tag">END OF CHAPTER 22 · BEGINNING OF 23</p>
+      <p class="footer-monogram light-monogram">Sameekshya</p>
+      <p class="footer-copy light-copy">A private December 27, 2026 birthday film.<br/>Made to be replayed whenever you want to smile.</p>
+      <button type="button" class="footer-replay-btn dark-replay" id="replay-envelope-btn">Replay film from opening</button>
+    </footer>
+  </main>
+
+  <!-- "OPEN WHEN" MODAL -->
+  <div class="letter-modal" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-letter-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-sheet">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close letter">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="mono-tag" id="modal-letter-tag">ENVELOPE I</span>
+      <h3 class="modal-title" id="modal-letter-title">Open when you miss me</h3>
+      <div class="modal-divider"></div>
+      <p class="modal-greeting handwritten" id="modal-greeting"></p>
+      <div class="modal-paragraphs" id="modal-paragraphs"></div>
+      <p class="modal-closing handwritten" id="modal-closing"></p>
+    </article>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
