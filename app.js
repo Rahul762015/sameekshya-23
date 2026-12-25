@@ -11,6 +11,8 @@
     wish: "sameekshya23_wish",
     ticketRedeemed: "sameekshya23_ticket_redeemed",
     customPhotos: "sameekshya23_custom_photos",
+    cartoonFriends: "sameekshya23_cartoon_friends",
+    cartoonStar: "sameekshya23_cartoon_star",
   };
 
   const storage = {
@@ -323,24 +325,6 @@
         ],
         wave: "sine",
         harmony: true,
-      },
-      {
-        notes: [
-          [N.E4, 1.2], [N.G4, 1.2], [N.B4, 1.6], [N.A4, 1.2], [N.G4, 1.2], [N.E4, 1.8],
-          [N.D4, 1.2], [N.F4, 1.2], [N.A4, 1.6], [N.G4, 1.4], [N.E4, 2.2],
-          [N.C5, 1.2], [N.B4, 1.2], [N.A4, 1.4], [N.G4, 1.4], [N.F4, 1.2], [N.E4, 2.4], [N._, 0.8],
-        ],
-        wave: "triangle",
-        harmony: true,
-      },
-      {
-        notes: [
-          [N.F4, 1], [N.A4, 1], [N.C5, 1], [N.E5, 1.5], [N.D5, 0.5], [N.C5, 1],
-          [N.G4, 1], [N.Bb4, 1], [N.D5, 1], [N.C5, 2], [N.A4, 1],
-          [N.F4, 1], [N.G4, 1], [N.A4, 1], [N.C5, 1.5], [N.Bb4, 0.5], [N.A4, 1], [N.F4, 2.5],
-        ],
-        wave: "sine",
-        harmony: false,
       },
     ];
 
@@ -812,6 +796,173 @@
   renderNotes();
 
   /* ────────────────────────────────────────────────────────────
+     K0. ANIMATED CARTOON BIRTHDAY VIDEO PLAYER
+     ──────────────────────────────────────────────────────────── */
+  const ctScreen = document.getElementById("cartoon-screen");
+  const ctBigPlay = document.getElementById("ct-big-play");
+  const ctPlayBtn = document.getElementById("ct-play-btn");
+  const ctPlayIcon = document.getElementById("ct-play-icon");
+  const ctPauseIcon = document.getElementById("ct-pause-icon");
+  const ctReplayBtn = document.getElementById("ct-replay-btn");
+  const ctScrubber = document.getElementById("ct-scrubber");
+  const ctTimeEl = document.getElementById("ct-time");
+  const ctSubtitle = document.getElementById("ct-subtitle");
+  const ctConfettiLayer = document.getElementById("ct-confetti-layer");
+  const ctStarFace = document.getElementById("ct-star-face");
+
+  let ctTick = 0; // 0..120 (0.1s per tick => 12.0s cartoon)
+  let ctPlaying = false;
+  let ctTimer = null;
+  let ctLastScene = "intro";
+
+  const spawnCartoonConfetti = () => {
+    ctConfettiLayer.innerHTML = "";
+    const palette = ["#e27aa3", "#f3d398", "#a4569e", "#639891", "#ff8fa3", "#fff5e8"];
+    for (let i = 0; i < 36; i++) {
+      const d = document.createElement("span");
+      d.className = "ct-confetti-dot";
+      d.style.left = `${Math.random() * 98}%`;
+      d.style.background = palette[i % palette.length];
+      d.style.setProperty("--fall-dur", `${1.7 + Math.random() * 1.4}s`);
+      d.style.animationDelay = `${Math.random() * 0.6}s`;
+      ctConfettiLayer.appendChild(d);
+    }
+  };
+
+  const applyCartoonFrame = (tick) => {
+    const sec = tick / 10;
+    ctScrubber.value = String(tick);
+    ctTimeEl.textContent = `0:${String(Math.floor(sec)).padStart(2, "0")}`;
+
+    let scene = "intro";
+    let sub = "All your favorite people gathered for your 23rd!";
+    if (sec >= 4 && sec < 7) {
+      scene = "breath";
+      sub = "Close your eyes and make the biggest wish, Sameekshya…";
+    } else if (sec >= 7 && sec < 9) {
+      scene = "blow";
+      sub = "WHOOOOSH! All candles blown out!";
+    } else if (sec >= 9) {
+      scene = "cheer";
+      sub = "Happy 23rd Birthday, Sameekshya! Cheers!";
+    }
+
+    ctScreen.dataset.scene = scene;
+    ctSubtitle.textContent = sub;
+
+    if (scene !== ctLastScene) {
+      if (scene === "blow") {
+        musicEngine.chimeWishChord();
+        haptic(20);
+      } else if (scene === "cheer") {
+        spawnCartoonConfetti();
+        haptic(18);
+      }
+      ctLastScene = scene;
+    }
+  };
+
+  const syncCartoonButtons = () => {
+    ctScreen.classList.toggle("is-playing", ctPlaying);
+    ctPlayIcon.classList.toggle("hidden", ctPlaying);
+    ctPauseIcon.classList.toggle("hidden", !ctPlaying);
+  };
+
+  const pauseCartoon = () => {
+    ctPlaying = false;
+    clearInterval(ctTimer);
+    ctTimer = null;
+    syncCartoonButtons();
+  };
+
+  const playCartoon = () => {
+    if (ctTick >= 120) {
+      ctTick = 0;
+      ctLastScene = "none";
+      ctConfettiLayer.innerHTML = "";
+    }
+    ctPlaying = true;
+    musicEngine.start();
+    syncCartoonButtons();
+    applyCartoonFrame(ctTick);
+    ctTimer = setInterval(() => {
+      ctTick += 1;
+      applyCartoonFrame(ctTick);
+      if (ctTick >= 120) {
+        pauseCartoon();
+      }
+    }, 100);
+  };
+
+  const toggleCartoon = () => (ctPlaying ? pauseCartoon() : playCartoon());
+
+  ctBigPlay.addEventListener("click", toggleCartoon);
+  ctPlayBtn.addEventListener("click", toggleCartoon);
+  ctReplayBtn.addEventListener("click", () => {
+    pauseCartoon();
+    ctTick = 0;
+    ctLastScene = "none";
+    ctConfettiLayer.innerHTML = "";
+    playCartoon();
+  });
+  ctScrubber.addEventListener("input", () => {
+    ctTick = Number(ctScrubber.value);
+    applyCartoonFrame(ctTick);
+  });
+
+  // Restore saved cartoon faces (Sameekshya + up to 4 friends!)
+  const friendImgs = [...document.querySelectorAll(".ct-friend")];
+  const savedStar = storage.get(STORAGE_KEYS.cartoonStar, "");
+  if (savedStar) ctStarFace.src = savedStar;
+
+  let savedFriends = storage.get(STORAGE_KEYS.cartoonFriends, []);
+  const applyFriendFaces = () => {
+    friendImgs.forEach((charEl, idx) => {
+      const img = charEl.querySelector(".ct-friend-photo");
+      const faceSvg = charEl.querySelector(".ct-face-svg");
+      if (savedFriends[idx]) {
+        img.src = savedFriends[idx];
+        img.classList.remove("hidden");
+        faceSvg.classList.add("hidden");
+      } else {
+        img.classList.add("hidden");
+        faceSvg.classList.remove("hidden");
+      }
+    });
+  };
+  applyFriendFaces();
+
+  let friendUploadIdx = savedFriends.length % 4;
+  document.getElementById("ct-friend-upload").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const slot = friendUploadIdx;
+      savedFriends[slot] = reader.result;
+      friendUploadIdx = (friendUploadIdx + 1) % 4;
+      storage.set(STORAGE_KEYS.cartoonFriends, savedFriends);
+      applyFriendFaces();
+      showToast(`Friend ${slot + 1} face added to the cartoon! ♥`);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  });
+
+  document.getElementById("ct-star-upload").addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      ctStarFace.src = reader.result;
+      storage.set(STORAGE_KEYS.cartoonStar, reader.result);
+      showToast("Cartoon star face updated! ♥");
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  });
+
+  /* ────────────────────────────────────────────────────────────
      K. MIDNIGHT CAKE, MIC BLOW & WISH VAULT
      ──────────────────────────────────────────────────────────── */
   const starWrap = document.getElementById("midnight-stars");
@@ -993,14 +1144,6 @@
   document.getElementById("vinyl-play-btn").addEventListener("click", () => {
     haptic(12);
     musicEngine.toggle();
-  });
-  document.getElementById("prev-track-btn").addEventListener("click", () => {
-    haptic(10);
-    musicEngine.select(musicEngine.getTrack() - 1);
-  });
-  document.getElementById("next-track-btn").addEventListener("click", () => {
-    haptic(10);
-    musicEngine.select(musicEngine.getTrack() + 1);
   });
   musicEngine.syncUI();
 
