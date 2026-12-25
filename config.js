@@ -145,8 +145,7 @@ const BIRTHDAY_CONFIG = {
     ],
   },
 
-  // Original Music Box / Piano Tracks (synthesized cleanly via Web Audio API)
-  // No broken external MP3 links! Optional spotifyUrl lets you link your real song.
+  // Single Signature Music Box Track (synthesized cleanly via Web Audio API)
   playlist: [
     {
       id: "track-1",
@@ -155,22 +154,6 @@ const BIRTHDAY_CONFIG = {
       duration: "0:32 loop",
       bpm: 108,
       notes: "For the moment the candles are lit.",
-    },
-    {
-      id: "track-2",
-      title: "December Midnight Lullaby",
-      artist: "Warm Rhodes & Chimes",
-      duration: "0:28 loop",
-      bpm: 76,
-      notes: "For slow scrolls and late-night thoughts.",
-    },
-    {
-      id: "track-3",
-      title: "Slow Morning Waltz",
-      artist: "Soft Keys · Winter Edition",
-      duration: "0:26 loop",
-      bpm: 92,
-      notes: "For quiet Sundays and golden light.",
     },
   ],
 
