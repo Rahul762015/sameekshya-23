@@ -864,6 +864,7 @@
 
   const syncCartoonButtons = () => {
     ctScreen.classList.toggle("is-playing", ctPlaying);
+    if (ctPlaying || ctTick > 0) ctScreen.classList.add("has-started");
     ctPlayIcon.classList.toggle("hidden", ctPlaying);
     ctPauseIcon.classList.toggle("hidden", !ctPlaying);
   };
@@ -907,6 +908,7 @@
   });
   ctScrubber.addEventListener("input", () => {
     ctTick = Number(ctScrubber.value);
+    ctScreen.classList.toggle("has-started", ctTick > 0);
     applyCartoonFrame(ctTick);
   });
 
